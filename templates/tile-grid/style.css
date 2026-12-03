@@ -1,0 +1,299 @@
+/* LBR P2「一张图读懂」拼贴网格
+ * 画布 1150 宽（交付时缩到 1024，比例 ×0.89）
+ * 规格依据 references/tile-grid.md
+ * 不要改列宽比例：左 618 / 右 422 / 间隙 15
+ */
+
+@font-face {
+  font-family: 'LBR Black';
+  src: local('Noto Sans SC'), url('file:///C:/Windows/Fonts/NotoSansSC-VF.ttf');
+  font-weight: 100 900;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --page: #f1f1f1;
+  --white: #ffffff;
+  --ink: #111111;
+  --ink-soft: #8a8a8a;
+  --dark-1: #0a1a2e;
+  --dark-2: #152944;
+  --green: #1e9e4a;
+  --gold: #b8935c;
+  --edge: #efefef;
+  --gap: 16px;
+  --pad: 50px;
+  --radius: 14px;
+}
+
+body {
+  width: 1150px;
+  background: var(--page);
+  font-family: 'LBR Black', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+}
+
+.page { width: 1150px; background: var(--page); overflow: hidden; }
+
+/* ---------------- 头部 ---------------- */
+
+.head { padding: 92px 50px 46px; text-align: center; }
+
+.head .kicker {
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: .30em;
+  color: #333;
+  text-indent: .30em;          /* 抵掉末字的字距，保证视觉居中 */
+}
+
+.head .title {
+  margin-top: 22px;
+  font-size: 54px;
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1.18;
+}
+
+.head .rule {
+  width: 56px; height: 4px;
+  background: var(--green);
+  margin: 26px auto 0;
+}
+
+/* ---------------- 网格 ---------------- */
+
+.grid { display: flex; gap: 15px; padding: 0 var(--pad); align-items: flex-start; }
+
+.col { display: flex; flex-direction: column; gap: var(--gap); }
+.col--left { width: 618px; }
+.col--right { width: 422px; }
+
+/* ---------------- 卡片通用 ---------------- */
+
+.card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  width: 100%;
+  flex-shrink: 0;              /* 关键：不让 flex 列压缩卡片高度 */
+}
+
+.card .inner { position: relative; z-index: 4; padding: 30px 28px; }
+
+/* A 产品主卡 */
+.card--hero {
+  background:
+    radial-gradient(ellipse 62% 46% at 52% 44%, #ffffff 0%, #f8f8f8 48%, #f1f1f2 100%);
+}
+.card--hero .orbit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; }
+.card--hero .prod {
+  position: absolute;
+  left: 50%; bottom: 15%;
+  transform: translateX(-50%);
+  height: 56%;
+  max-width: 50%;
+  width: auto;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 18px 26px rgba(10, 26, 46, .18));
+}
+.card--hero .floor {
+  position: absolute;
+  left: 50%; bottom: 9%;
+  transform: translateX(-50%);
+  width: 58%; height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(10,26,46,.13) 0%, rgba(10,26,46,0) 72%);
+  z-index: 1;
+}
+
+/* B 白卡 */
+.card--copy { background: var(--white); }
+.card--copy .deco-big {
+  position: absolute;
+  right: -26px; bottom: -30px;
+  font-size: 200px;
+  font-weight: 900;
+  line-height: .86;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #e4e4e4;
+  z-index: 1;
+  pointer-events: none;
+}
+.card--copy .deco-script {
+  position: absolute;
+  right: 26px; top: 20px;
+  font-size: 26px;
+  font-weight: 400;
+  font-style: italic;
+  color: #b0a79a;
+  z-index: 2;
+}
+
+/* C 深卡 */
+.card--dark { background: linear-gradient(158deg, var(--dark-1) 0%, var(--dark-2) 100%); color: #fff; }
+.card--dark .prod {
+  position: absolute;
+  z-index: 2;
+  height: auto;
+  max-width: 50%;
+  max-height: 46%;          /* 防止产品溢出卡片下沿 */
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, .55))     /* 轮廓光：深蓝产品在深蓝底上必须靠它分离 */
+    drop-shadow(0 0 18px rgba(150, 190, 255, .35))
+    drop-shadow(0 16px 26px rgba(0, 0, 0, .60));
+}
+.card--dark .band {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 34px;
+  background: rgba(255,255,255,.94);
+  display: flex;
+  align-items: center;
+  padding-left: 26px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  color: #2b3f5e;
+  z-index: 2;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* D 图卡 */
+.card--photo { background: #dfe3e8; }
+.card--photo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+.card--photo .scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,16,30,0) 44%, rgba(8,16,30,.62) 100%);
+  z-index: 2;
+}
+.card--photo .strip {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 56px;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  color: #2a2a2a;
+  z-index: 4;
+  letter-spacing: .02em;
+}
+
+/* E 绿条卡 */
+.card--bar { background: var(--white); }
+.card--bar .bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 40px;
+  background: var(--green);
+  z-index: 2;
+}
+
+/* ---------------- 卡片文字 ---------------- */
+
+.card h3 {
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: .01em;
+}
+.card h3 .mark { color: inherit; }
+
+.card .under {
+  width: 40px; height: 6px;
+  background: var(--green);
+  margin-top: 12px;
+}
+
+.card p {
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-top: 16px;
+}
+
+.card--dark p { color: rgba(255, 255, 255, .70); }
+
+.card sup { font-size: 18px; font-weight: 500; vertical-align: super; }
+
+/* 图卡上的标题 */
+.card--photo .shot-title {
+  position: absolute;
+  left: 26px; bottom: 26px;
+  font-size: 60px;
+  font-weight: 900;
+  color: #fff;
+  z-index: 3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .42);
+  line-height: 1.05;
+}
+.card--photo.has-strip .shot-title { bottom: 88px; }
+.card--photo.has-sub .shot-title { bottom: 78px; }
+
+/* 图卡无 strip 时的副标 */
+.card--photo .shot-sub {
+  position: absolute;
+  left: 26px; right: 26px; bottom: 26px;
+  font-size: 24px;
+  color: rgba(255,255,255,.88);
+  z-index: 3;
+}
+
+/* ---------------- 底部横幅 ---------------- */
+
+.footer-banner {
+  margin: 40px var(--pad) 56px;
+  background: var(--white);
+  border-radius: 40px;
+  padding: 64px 40px 58px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.footer-banner .tray {
+  position: absolute;
+  left: -6%; right: -6%;
+  bottom: -46%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, #f3f3f3 0%, #fafafa 58%, #ffffff 100%);
+  z-index: 1;
+}
+.footer-banner .f-brand {
+  position: relative; z-index: 3;
+  font-size: 26px; font-weight: 500; color: #333;
+}
+.footer-banner .f-main {
+  position: relative; z-index: 3;
+  margin-top: 18px;
+  font-size: 56px; font-weight: 900;
+  line-height: 1.24;
+  letter-spacing: .02em;
+}
+
+/* ---------------- 脚注 ---------------- */
+
+.footnote {
+  padding: 0 var(--pad) 52px;
+  font-size: 18px;
+  line-height: 1.9;
+  color: #9a9a9a;
+}
+.footnote li { list-style: none; display: flex; gap: 6px; }
+.footnote li b { font-weight: 400; }

@@ -1,0 +1,109 @@
+{
+  "_说明": "P2 一张图读懂 配置示例（N=7，洁面原版）。左列 618 / 右列 422，两列总高会自动拉平。",
+  "kicker": "一张图读懂",
+  "product": "LBR® 多效氨基酸洗面奶",
+  "grid_height": 1920,
+  "output": "p2.png",
+  "target_width": 1024,
+  "left": [
+    {
+      "type": "hero",
+      "h": 760,
+      "image": "img/product.png",
+      "orbit_text": "MULTI-FUNCTIONAL CLEANER",
+      "orbit_highlight": [
+        "FUNC",
+        "Multi"
+      ]
+    },
+    {
+      "type": "photo",
+      "h": 330,
+      "image": "img/p1.jpg",
+      "title": "保湿，稳!",
+      "strip": "夏秋+LBR水乳，冬春+LBR面霜，好用!"
+    },
+    {
+      "type": "bar",
+      "h": 322,
+      "title": "温和，稳!",
+      "body": "纯皂基 NO，<br>氨基酸复配 YES!"
+    },
+    {
+      "type": "photo",
+      "h": 463,
+      "image": "img/p2.jpg",
+      "title": "去黑头，稳!",
+      "sub": "带走表层黑头油脂，毛孔看着更干净!"
+    }
+  ],
+  "right": [
+    {
+      "type": "copy",
+      "h": 300,
+      "title": "控油，稳!",
+      "body": "8小时真实控油<sup>1</sup>",
+      "script": "Almost",
+      "deco": "100%"
+    },
+    {
+      "type": "copy",
+      "h": 320,
+      "title": "舒缓，稳!",
+      "body": "舒缓又清爽，洗脸也是解压<sup>2</sup>～"
+    },
+    {
+      "type": "dark",
+      "h": 640,
+      "title": "清洁，稳!",
+      "body": "防晒霜可洗净，没有假滑的清爽<sup>2</sup>!",
+      "products": [
+        {
+          "image": "img/d1.jpg",
+          "bottom": "10%",
+          "left": "6%",
+          "width": "44%",
+          "rotate": -16
+        },
+        {
+          "image": "img/d2.png",
+          "bottom": "4%",
+          "left": "38%",
+          "width": "42%",
+          "rotate": -6
+        }
+      ],
+      "bands": [
+        {
+          "top": "42%",
+          "rotate": -9,
+          "text": "MULTI-FUNCTIONAL AMINO ACID FACIAL CLEANSER"
+        },
+        {
+          "top": "70%",
+          "rotate": -9,
+          "text": "MULTI-FUNCTIONAL AMINO ACID FACIAL CLEANSER"
+        }
+      ]
+    },
+    {
+      "type": "copy",
+      "h": 654,
+      "title": "祛痘，稳!",
+      "body": "减少油脂闷痘，<br>痘肌安心洗～"
+    }
+  ],
+  "banner": {
+    "brand": "LBR® 多效氨基酸洗面奶",
+    "lines": [
+      "一步稳住好状态<sup>2</sup>",
+      "从「控油」到「稳油」"
+    ]
+  },
+  "footnote": [
+    "数据来源于人体功效评价报告，报告编号 STJC20251222010H-2，报告为 24 小时控油",
+    "页面所述肤感体验、效果描述仅为主观感受，受肤质、使用方式、作息影响",
+    "SYMREPAIR100 为原料商品名称，由己基癸醇、N-棕榈酰羟基脯氨酸鲸蜡酯等组成",
+    "中国发明专利 专利号：ZL 2009 1 0048788.2"
+  ]
+}
