@@ -1,0 +1,46 @@
+{
+  "_说明": "图片路径支持绝对路径，或相对本 config 文件所在目录。features 的 title 不要带感叹号（脚本自动补绿色「！」）；desc 里可用 <br> 手动断行，不写则自动在第一个逗号后断行。",
+
+  "kicker": "一张图读懂",
+  "product": "LBR 稳态塑型发泥",
+  "hero_image": "img/product.png",
+  "specs": ["50g", "0 酒精添加", "弱碱性水基"],
+
+  "features": [
+    {
+      "title": "塑型，稳",
+      "desc": "3 重稳态塑型因子，<br>一捏成束纹理可控",
+      "image": "img/p1.jpg"
+    },
+    {
+      "title": "蓬松，稳",
+      "desc": "细软塌发质颅顶平均增高 1.2cm，<br>自然蓬松不压塌",
+      "image": "img/p2.jpg"
+    },
+    {
+      "title": "定型，稳",
+      "desc": "8 小时通勤蓬松留存 75%，<br>全天形态波动小",
+      "image": "img/p3.jpg"
+    },
+    {
+      "title": "不僵硬，稳",
+      "desc": "点位附着定型，<br>发丝保留原生柔韧",
+      "image": "img/p4.jpg"
+    },
+    {
+      "title": "不起屑，稳",
+      "desc": "干薄微粒霜体，<br>风干无硬壳白屑",
+      "image": "img/p5.jpg"
+    },
+    {
+      "title": "易洗，稳",
+      "desc": "水溶性配方，<br>常规洗发水 5 秒洗净",
+      "image": "img/p6.jpg"
+    }
+  ],
+
+  "banner": {
+    "small": "一步稳住好状态",
+    "big": "从「塌软」到「稳态」"
+  }
+}
